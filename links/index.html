@@ -491,7 +491,7 @@
 
     <section class="links" aria-label="پلاتفۆرمەکانی داگرتن">
       <!-- PC / Windows -->
-      <a class="card is-featured is-active" data-platform="pc" href="https://shahram-tech.itch.io/hinar-kurdish-demo" target="_blank" rel="noopener noreferrer">
+      <a class="card is-featured is-active" data-platform="pc" href="../pc/">
         <div class="icon-box" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 5.4L10.6 4.3V11.4H3V5.4ZM11.7 4.1L21 2.8V11.4H11.7V4.1ZM3 12.5H10.6V19.6L3 18.5V12.5ZM11.7 12.5H21V21.2L11.7 19.9V12.5Z"/>
@@ -499,7 +499,7 @@
         </div>
         <div class="card-body">
           <div class="card-title" data-ckb="کۆمپیوتەر (PC · Windows)" data-en="PC (Windows)">کۆمپیوتەر (PC · Windows)</div>
-          <div class="card-sub" data-ckb="دیمۆی بەخۆڕایی لە itch.io دابەزێنە — کوالیتی Ultra" data-en="Download Free Demo on itch.io — PC Ultra">دیمۆی بەخۆڕایی لە itch.io دابەزێنە — کوالیتی Ultra</div>
+          <div class="card-sub" data-ckb="دیمۆی بەخۆڕایی دابەزێنە — دابەزاندنی ڕاستەوخۆ (63 MB)" data-en="Free Windows Demo — Direct Download (63 MB)">دیمۆی بەخۆڕایی دابەزێنە — دابەزاندنی ڕاستەوخۆ (63 MB)</div>
         </div>
         <span class="pill">
           <span class="pill-label" data-ckb="بەردەستە" data-en="PLAY NOW">بەردەستە</span>
@@ -593,7 +593,7 @@
 <script>
   // Edit these URLs anytime to activate or update platform download links:
   const LINKS = {
-    pc: "https://shahram-tech.itch.io/hinar-kurdish-demo",
+    pc: "../pc/",
     android: "",
     ios: ""
   };
@@ -639,9 +639,15 @@
       const pillEl = card.querySelector(".pill-label");
 
       if (url) {
+        const isExternal = /^https?:\/\//i.test(url);
         card.href = url;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+        if (isExternal) {
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        } else {
+          card.removeAttribute("target");
+          card.removeAttribute("rel");
+        }
         card.removeAttribute("aria-disabled");
         card.classList.remove("is-soon");
         card.classList.add("is-active");
