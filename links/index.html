@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هەنار · Hinar — لینکەکان (PC · Android · iOS)</title>
+<meta name="description" content="لینکە فەرمییەکانی یاری هەنار بۆ کۆمپیوتەر (PC)، ئەندرۆید (Android) و ئایفۆن (iOS).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هەنار · Hinar — لینکە فەرمییەکان">
+<meta property="og:description" content="یارییەکی جیهانی کراوەی کوردی، بە دەست وەک تابلۆ کێشراوە. ئێستا دیمۆی PC دابەزێنە.">
+<meta property="og:image" content="https://shabang.site/hanar/img/new/horse.jpg">
+<meta property="og:url" content="https://shabang.site/links/">
+<meta name="theme-color" content="#121814">
+<link rel="icon" href="../hanar/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800;900&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1410;
+    --bg-walnut: #1b120d;
+    --glass: rgba(20, 29, 23, 0.74);
+    --glass-hover: rgba(30, 43, 34, 0.88);
+    --line: rgba(230, 177, 74, 0.22);
+    --line-soft: rgba(242, 237, 226, 0.12);
+    --ink: #f4efe4;
+    --muted: #c9bfae;
+    --gold: #e6b14a;
+    --gold-soft: rgba(230, 177, 74, 0.15);
+    --red-1: #b82c1f;
+    --red-2: #8c1d15;
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { min-height: 100%; }
+
+  body {
+    min-height: 100dvh;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Atmospheric full-bleed backdrop */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    filter: blur(18px) saturate(1.06) brightness(0.42);
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  .backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(230, 177, 74, 0.12) 0%, rgba(13, 20, 16, 0) 54%),
+      linear-gradient(180deg, rgba(13, 20, 16, 0.58) 0%, rgba(13, 20, 16, 0.76) 46%, rgba(27, 18, 13, 0.94) 100%);
+  }
+
+  .shell {
+    width: min(460px, 100% - 28px);
+    margin-inline: auto;
+    padding: 18px 0 38px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    animation: rise 0.45s ease both;
+  }
+  .site-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    background: rgba(20, 29, 23, 0.62);
+    border: 1px solid var(--line-soft);
+    backdrop-filter: blur(12px);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    direction: ltr;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .site-pill:hover {
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .site-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #52c878;
+    box-shadow: 0 0 0 4px rgba(82, 200, 120, 0.18);
+  }
+
+  .lang-btn {
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(20, 29, 23, 0.68);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .lang-btn:hover {
+    background: var(--glass-hover);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .lang-btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Profile Header */
+  .profile {
+    text-align: center;
+    margin-bottom: 24px;
+    animation: rise 0.55s ease 0.06s both;
+  }
+  .avatar-wrap {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 14px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f3ca6b, #b67a21 55%, #8c1d15 100%);
+    box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.72), 0 0 28px -6px rgba(230, 177, 74, 0.35);
+  }
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid rgba(13, 20, 16, 0.85);
+  }
+  .profile h1 {
+    font-family: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+    font-size: clamp(2.1rem, 7vw, 2.55rem);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+  }
+  .subtitle-en {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    direction: ltr;
+  }
+  .bio {
+    margin: 10px auto 0;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  /* Platform Links Stack */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--glass);
+    border: 1px solid var(--line-soft);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.72);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    animation: rise 0.55s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.12s; }
+  .card:nth-child(2) { animation-delay: 0.19s; }
+  .card:nth-child(3) { animation-delay: 0.26s; }
+
+  .card.is-active {
+    border-color: rgba(230, 177, 74, 0.35);
+    cursor: pointer;
+  }
+  .card.is-active:hover {
+    transform: translateY(-3px);
+    background: var(--glass-hover);
+    border-color: var(--gold);
+    box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(230, 177, 74, 0.28);
+  }
+
+  /* Featured PC Card */
+  .card.is-featured.is-active {
+    background: linear-gradient(135deg, var(--red-1) 0%, var(--red-2) 100%);
+    border-color: rgba(230, 177, 74, 0.62);
+    box-shadow: 0 18px 40px -12px rgba(168, 37, 29, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .card.is-featured.is-active:hover {
+    background: linear-gradient(135deg, #c93425 0%, #9b2219 100%);
+    border-color: #f4c86b;
+    box-shadow: 0 22px 46px -10px rgba(184, 44, 31, 0.78), 0 0 28px -6px rgba(230, 177, 74, 0.42);
+  }
+
+  /* Coming Soon Cards */
+  .card.is-soon {
+    cursor: pointer;
+    opacity: 0.92;
+  }
+  .card.is-soon:hover {
+    transform: translateY(-2px);
+    border-color: rgba(230, 177, 74, 0.34);
+    background: rgba(26, 37, 29, 0.82);
+  }
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  .card.is-featured.is-active .icon-box {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 240, 210, 0.28);
+  }
+  .card.is-soon .icon-box {
+    color: #dfd6c6;
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-title {
+    font-family: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .card-sub {
+    font-size: 0.83rem;
+    color: rgba(244, 239, 228, 0.82);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .card.is-soon .card-sub {
+    color: var(--muted);
+  }
+
+  .pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .card.is-featured.is-active .pill {
+    background: #f5e6c8;
+    color: #4f140d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  }
+  .card:not(.is-featured).is-active .pill {
+    background: rgba(82, 200, 120, 0.18);
+    color: #8ee5a8;
+    border: 1px solid rgba(82, 200, 120, 0.35);
+  }
+  .card.is-soon .pill {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid rgba(230, 177, 74, 0.36);
+  }
+
+  html[dir="ltr"] .arrow-flip {
+    transform: scaleX(-1);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    margin: 22px 0 18px;
+    background: linear-gradient(90deg, transparent, rgba(230, 177, 74, 0.3), transparent);
+  }
+
+  /* Secondary Links */
+  .secondary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: rise 0.55s ease 0.32s both;
+  }
+  .sec-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    background: rgba(20, 29, 23, 0.58);
+    border: 1px solid var(--line-soft);
+    backdrop-filter: blur(12px);
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .sec-link:hover {
+    transform: translateY(-2px);
+    background: var(--glass-hover);
+    border-color: var(--line);
+  }
+  .sec-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .sec-left svg {
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .sec-arrow {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .foot {
+    margin-top: auto;
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    animation: rise 0.55s ease 0.38s both;
+  }
+  .share-btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(230, 177, 74, 0.12);
+    border: 1px solid rgba(230, 177, 74, 0.35);
+    padding: 9px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .share-btn:hover {
+    background: rgba(230, 177, 74, 0.22);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .credit {
+    font-size: 0.82rem;
+    color: rgba(201, 191, 174, 0.72);
+    direction: ltr;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: rgba(18, 26, 20, 0.95);
+    color: #fff;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 20;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 390px) {
+    .card { padding: 13px; gap: 11px; }
+    .icon-box { width: 42px; height: 42px; border-radius: 12px; }
+    .card-title { font-size: 0.95rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <img src="../hanar/img/new/horse.jpg" alt="">
+</div>
+
+<div class="shell">
+  <header class="topbar">
+    <a class="site-pill" href="../" aria-label="shabang.site">
+      <span class="site-dot" aria-hidden="true"></span>
+      <span>shabang.site</span>
+    </a>
+    <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span data-ckb="English" data-en="کوردی">English</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="profile">
+      <div class="avatar-wrap">
+        <img src="../hanar/img/logo.jpg" alt="لۆگۆی یاری هەنار">
+      </div>
+      <h1 data-ckb="هەنار" data-en="Hinar">هەنار</h1>
+      <div class="subtitle-en">HINAR</div>
+      <p class="bio" data-ckb="یارییەکی جیهانی کراوەی کوردی، بە دەست وەک تابلۆ کێشراوە" data-en="A hand-painted Kurdish open-world valley adventure">یارییەکی جیهانی کراوەی کوردی، بە دەست وەک تابلۆ کێشراوە</p>
+    </section>
+
+    <section class="links" aria-label="پلاتفۆرمەکانی داگرتن">
+      <!-- PC / Windows -->
+      <a class="card is-featured is-active" data-platform="pc" href="https://shahram-tech.itch.io/hinar-kurdish-demo" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 5.4L10.6 4.3V11.4H3V5.4ZM11.7 4.1L21 2.8V11.4H11.7V4.1ZM3 12.5H10.6V19.6L3 18.5V12.5ZM11.7 12.5H21V21.2L11.7 19.9V12.5Z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title" data-ckb="کۆمپیوتەر (PC · Windows)" data-en="PC (Windows)">کۆمپیوتەر (PC · Windows)</div>
+          <div class="card-sub" data-ckb="دیمۆی بەخۆڕایی لە itch.io دابەزێنە — کوالیتی Ultra" data-en="Download Free Demo on itch.io — PC Ultra">دیمۆی بەخۆڕایی لە itch.io دابەزێنە — کوالیتی Ultra</div>
+        </div>
+        <span class="pill">
+          <span class="pill-label" data-ckb="بەردەستە" data-en="PLAY NOW">بەردەستە</span>
+          <svg class="arrow-flip" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Android -->
+      <a class="card is-soon" data-platform="android" href="#android-soon" aria-disabled="true">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.79 2.52 13.19 2.2 16h19.6c-.32-2.81-1.88-5.21-4.2-6.52zM7.5 13.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title" data-ckb="ئەندرۆید (Android)" data-en="Android">ئەندرۆید (Android)</div>
+          <div class="card-sub" data-ckb="Google Play — بەم زووانە بەردەست دەبێت" data-en="Google Play — Launching soon">Google Play — بەم زووانە بەردەست دەبێت</div>
+        </div>
+        <span class="pill">
+          <span class="pill-label" data-ckb="بەم زووانە" data-en="COMING SOON">بەم زووانە</span>
+        </span>
+      </a>
+
+      <!-- iOS -->
+      <a class="card is-soon" data-platform="ios" href="#ios-soon" aria-disabled="true">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.36 12.7c-.02-2.1 1.72-3.12 1.8-3.17-1-1.43-2.51-1.63-3.04-1.65-1.28-.13-2.52.77-3.18.77-.66 0-1.67-.75-2.75-.73-1.4.02-2.7.82-3.42 2.07-1.47 2.54-.38 6.3 1.04 8.36.7 1 1.52 2.13 2.61 2.09 1.05-.04 1.45-.68 2.72-.68 1.26 0 1.63.68 2.74.66 1.14-.02 1.85-1.02 2.54-2.03.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.2-.84-2.21-3.32zM14.27 6.53c.57-.7.96-1.67.85-2.64-.83.03-1.84.56-2.43 1.25-.53.61-.99 1.6-.87 2.55.93.07 1.88-.47 2.45-1.16z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title" data-ckb="ئایفۆن و ئایپاد (iOS)" data-en="iOS (iPhone &amp; iPad)">ئایفۆن و ئایپاد (iOS)</div>
+          <div class="card-sub" data-ckb="App Store — بەم زووانە بەردەست دەبێت" data-en="App Store — Launching soon">App Store — بەم زووانە بەردەست دەبێت</div>
+        </div>
+        <span class="pill">
+          <span class="pill-label" data-ckb="بەم زووانە" data-en="COMING SOON">بەم زووانە</span>
+        </span>
+      </a>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section class="secondary" aria-label="لینکە زیادەکان">
+      <a class="sec-link" href="../hanar/">
+        <span class="sec-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span data-ckb="سەیری ڤیدیۆ و وێنەکانی هەنار بکە" data-en="Watch Trailer &amp; Screenshots">سەیری ڤیدیۆ و وێنەکانی هەنار بکە</span>
+        </span>
+        <svg class="sec-arrow arrow-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+
+      <a class="sec-link" href="https://hinar-pay-production.up.railway.app/" target="_blank" rel="noopener noreferrer">
+        <span class="sec-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span data-ckb="ماڵپەڕی فەرمی و هەژمار" data-en="Official Store &amp; Account">ماڵپەڕی فەرمی و هەژمار</span>
+        </span>
+        <svg class="sec-arrow arrow-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button class="share-btn" id="share-btn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+      <span data-ckb="هاوبەشکردنی لینک" data-en="Share Link">هاوبەشکردنی لینک</span>
+    </button>
+    <p class="credit">© 2026 Hinar · shabang.site</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Edit these URLs anytime to activate or update platform download links:
+  const LINKS = {
+    pc: "https://shahram-tech.itch.io/hinar-kurdish-demo",
+    android: "",
+    ios: ""
+  };
+
+  const PUBLIC_URL = "https://shabang.site/links";
+  const COPY = {
+    ckb: {
+      pageTitle: "هەنار · Hinar — لینکەکان (PC · Android · iOS)",
+      soonAndroid: "وەشانی ئەندرۆید بەم زووانە لە Google Play بەردەست دەبێت!",
+      soonIos: "وەشانی ئایفۆن و ئایپاد بەم زووانە لە App Store بەردەست دەبێت!",
+      activeSubAndroid: "لە Google Play دایبەزێنە",
+      activeSubIos: "لە App Store دایبەزێنە",
+      activePillMobile: "بەردەستە",
+      copied: "لینکەکە کۆپی کرا!"
+    },
+    en: {
+      pageTitle: "Hinar · هەنار — Official Links (PC · Android · iOS)",
+      soonAndroid: "Android version is launching soon on Google Play!",
+      soonIos: "iOS version is launching soon on the App Store!",
+      activeSubAndroid: "Download on Google Play",
+      activeSubIos: "Download on the App Store",
+      activePillMobile: "DOWNLOAD",
+      copied: "Link copied to clipboard!"
+    }
+  };
+
+  let lang = "ckb";
+  let toastTimer = null;
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function configurePlatforms() {
+    document.querySelectorAll(".card[data-platform]").forEach((card) => {
+      const key = card.dataset.platform;
+      const url = (LINKS[key] || "").trim();
+      const subEl = card.querySelector(".card-sub");
+      const pillEl = card.querySelector(".pill-label");
+
+      if (url) {
+        card.href = url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.removeAttribute("aria-disabled");
+        card.classList.remove("is-soon");
+        card.classList.add("is-active");
+        if (key === "android") {
+          subEl.dataset.ckb = COPY.ckb.activeSubAndroid;
+          subEl.dataset.en = COPY.en.activeSubAndroid;
+          pillEl.dataset.ckb = COPY.ckb.activePillMobile;
+          pillEl.dataset.en = COPY.en.activePillMobile;
+        } else if (key === "ios") {
+          subEl.dataset.ckb = COPY.ckb.activeSubIos;
+          subEl.dataset.en = COPY.en.activeSubIos;
+          pillEl.dataset.ckb = COPY.ckb.activePillMobile;
+          pillEl.dataset.en = COPY.en.activePillMobile;
+        }
+      } else {
+        card.href = "#" + key + "-soon";
+        card.removeAttribute("target");
+        card.removeAttribute("rel");
+        card.setAttribute("aria-disabled", "true");
+        card.classList.remove("is-active");
+        card.classList.add("is-soon");
+      }
+    });
+  }
+
+  function applyLanguage(nextLang) {
+    lang = nextLang;
+    document.documentElement.lang = lang === "en" ? "en" : "ckb";
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    document.title = COPY[lang].pageTitle;
+    document.querySelectorAll("[data-ckb][data-en]").forEach((el) => {
+      el.textContent = el.dataset[lang];
+    });
+  }
+
+  configurePlatforms();
+  applyLanguage(lang);
+
+  document.querySelectorAll(".card[data-platform]").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      const key = card.dataset.platform;
+      const url = (LINKS[key] || "").trim();
+      if (!url) {
+        e.preventDefault();
+        showToast(key === "ios" ? COPY[lang].soonIos : COPY[lang].soonAndroid);
+      }
+    });
+  });
+
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    applyLanguage(lang === "ckb" ? "en" : "ckb");
+  });
+
+  document.getElementById("share-btn").addEventListener("click", async () => {
+    const shareUrl = location.hostname === "shabang.site" ? location.href : PUBLIC_URL;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "هەنار · Hinar",
+          text: document.querySelector(".bio").textContent,
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(COPY[lang].copied);
+    } catch (_) {
+      showToast(shareUrl);
+    }
+  });
+</script>
+</body>
+</html>
