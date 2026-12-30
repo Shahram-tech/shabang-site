@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action https://hinar-pay-production.up.railway.app">
+<title>داشبۆردی هەنار | شەبەنگ</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f6f1e7;color:#183a31;font:16px/1.7 "Segoe UI",Tahoma,sans-serif;padding:22px}
+  main{width:min(100%,440px);border:1px solid #dcded2;border-radius:22px;background:#fffdf7;padding:clamp(24px,7vw,45px);box-shadow:0 16px 60px #17352c12}
+  h1{font-size:clamp(26px,7vw,35px);margin:10px 0 24px;line-height:1.45}
+  .brand{font-weight:700;color:#a42b47}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input,button{width:100%;min-height:47px;border:1px solid #cbd6ca;border-radius:10px;padding:9px 12px;font:inherit}
+  input{direction:ltr;background:white}
+  button{margin-top:22px;background:#11644c;color:white;cursor:pointer;border-color:#11644c;font-weight:700}
+  button:hover{background:#0d503c}
+  :focus-visible{outline:3px solid #bc8947;outline-offset:3px}
+</style>
+<main>
+  <div class="brand">شەبەنگ</div>
+  <h1>داشبۆردی هەنار</h1>
+  <form method="post" action="https://hinar-pay-production.up.railway.app/hanar/dashboard/login">
+    <label for="username">ناوی بەکارهێنەر</label>
+    <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32">
+    <label for="password">وشەی نهێنی</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+    <button type="submit">چوونەژوورەوە</button>
+  </form>
+</main>
+</html>
