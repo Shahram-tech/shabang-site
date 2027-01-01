@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هەنار · Hinar — دابەزاندن</title>
+<meta name="description" content="یاری هەنار بۆ ئەندرۆید و ئایفۆن دابەزێنە.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هەنار · Hinar">
+<meta property="og:description" content="یاری هەنار بۆ ئەندرۆید و ئایفۆن دابەزێنە.">
+<meta property="og:image" content="https://shabang.site/hanar/img/new/horse.jpg">
+<meta property="og:url" content="https://shabang.site/app/">
+<meta name="theme-color" content="#121814">
+<link rel="icon" href="/links/avatar.jpg">
+<script>
+  // Phones go straight to their own store; everyone else sees both buttons.
+  (function () {
+    var ua = navigator.userAgent;
+    var store = /android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=gg.hinar.app'
+      : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+        ? 'https://apps.apple.com/app/id6853284313' : '';
+    if (store) location.replace(store);
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+    background: #0d1410; color: #f4efe4; font-family: "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif; line-height: 1.75; }
+  main { width: 100%; max-width: 360px; text-align: center; }
+  img { width: 104px; height: 104px; border-radius: 24px; }
+  h1 { font-size: 1.7rem; margin: 14px 0 2px; }
+  p { color: #c9bfae; margin-bottom: 24px; }
+  a { display: block; padding: 13px 18px; margin-top: 12px; border-radius: 14px; background: #b82c1f; color: #fff;
+    font-weight: 700; text-decoration: none; }
+  a:hover { background: #8c1d15; }
+  a:focus-visible { outline: 2px solid #e6b14a; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/links/avatar.jpg" alt="" width="104" height="104">
+  <h1>هەنار</h1>
+  <p>یارییەکە لە ستۆری مۆبایلەکەت دابەزێنە</p>
+  <a href="https://play.google.com/store/apps/details?id=gg.hinar.app">ئەندرۆید — Google Play</a>
+  <a href="https://apps.apple.com/app/id6853284313">ئایفۆن — App Store</a>
+</main>
+</body>
+</html>
